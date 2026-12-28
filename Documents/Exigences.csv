@@ -1,0 +1,10 @@
+ID,Type,Exigence,Origine,Allocation
+REQ-F01,Fonctionnelle,Le système doit suivre et maintenir une altitude de consigne quand les modes AP et ALT sont engagés et la mesure valide.,Besoin de pilotage automatique,Sensors / FlightController / Actuator
+REQ-F02,Fonctionnelle,Le système doit maintenir le tangage de consigne lorsque le maintien du tangage est engagé.,Besoin de pilotage automatique,Sensors / FlightController / Actuator
+REQ-F03,Fonctionnelle,Le système doit permettre le désengagement du pilote automatique et annuler sa commande de gouverne.,Commande du pilote,FlightController / Actuator
+REQ-F04,Fonctionnelle,Le système doit détecter une mesure d’altitude invalide.,Gestion des anomalies de mesure,Sensors
+REQ-F05,Fonctionnelle,Le système doit passer en mode dégradé lorsqu’une mesure d’altitude invalide est détectée pendant le suivi d’altitude.,REQ-F04,FlightController / ModeManager
+REQ-F06,Fonctionnelle,Le système doit quitter le mode dégradé lorsque la mesure redevient valide et que les conditions de retour sont remplies.,REQ-F04 / REQ-F05,FlightController / ModeManager
+REQ-NF01,Non fonctionnelle,"L’erreur d’altitude en régime établi doit être inférieure ou égale à 2 m en valeur absolue, dans les conditions nominales spécifiées.",REQ-F01,FlightController / AircraftDynamics
+REQ-NF02,Non fonctionnelle,La valeur absolue du braquage appliqué de la gouverne doit rester inférieure ou égale à 15°.,Contrainte de conception de la gouverne,Actuator / FlightController
+REQ-NF03,Non fonctionnelle,Le contrôleur doit être configuré avec une fréquence de calcul de 50 Hz (pas de 20 ms).,Architecture discrète du contrôleur,FlightController

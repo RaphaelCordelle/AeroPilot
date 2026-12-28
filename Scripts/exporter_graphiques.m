@@ -1,0 +1,34 @@
+% Export plots from real simulations; execute initialiser first.
+rootDir = fileparts(fileparts(mfilename('fullpath')));
+assetDir = fullfile(rootDir,'Documents','Images');
+if ~isfolder(assetDir), mkdir(assetDir); end
+simuler;
+alt = out.logsout.getElement('ActualAltitude').Values;
+ref = out.logsout.getElement('TargetAltitude').Values;
+mode = out.logsout.getElement('Mode').Values;
+f = figure('Color','w');
+tiledlayout(f,2,1);
+nexttile;
+plot(ref.Time,ref.Data,'--','LineWidth',1.5); hold on;
+plot(alt.Time,alt.Data,'LineWidth',1.5);
+ylabel('Altitude (m)'); legend('Reference','Actual','Location','best'); grid on;
+nexttile;
+stairs(mode.Time,double(mode.Data),'LineWidth',1.5);
+yticks(0:4); yticklabels({'Standby','Pitch Hold','Altitude Capture','Altitude Hold','Degraded'});
+xlabel('Time (s)'); grid on;
+exportgraphics(f,fullfile(assetDir,'Altitude_et_modes.png'),'Resolution',180);
+non_regression;
+f = figure('Color','w');
+tiledlayout(f,3,1);
+nexttile;
+plot(altitudeAvant.Time,altitudeAvant.Data,'LineWidth',1.4); hold on;
+plot(altitudeApres.Time,altitudeApres.Data,'--','LineWidth',1.4);
+ylabel('Altitude (m)'); legend('±15°','±10°','Location','best'); grid on;
+nexttile;
+plot(gouverneAvant.Time,rad2deg(gouverneAvant.Data),'LineWidth',1.2); hold on;
+plot(gouverneApres.Time,rad2deg(gouverneApres.Data),'--','LineWidth',1.2);
+ylabel('Elevator (deg)'); grid on;
+nexttile;
+plot(altitudeAvant.Time,altitudeApres.Data(:)-altitudeAvant.Data(:),'LineWidth',1.4);
+ylabel('Altitude difference (m)'); xlabel('Time (s)'); grid on;
+exportgraphics(f,fullfile(assetDir,'Comparaison_CR001.png'),'Resolution',180);

@@ -1,0 +1,10 @@
+Exigence,Test ou inspection,Méthode,Résultat,Couverture,Limites,Résultats au TP16
+REQ-F01,T01,MIL,PASS sur TP11,Partielle,"On vérifie l’altitude à la fin de la simulation, pas pendant toute la phase de maintien.","CR001-01 : erreur finale de 0,04 m dans les deux cas"
+REQ-F02,,,Non vérifié,Non couverte,Aucun test de suivi du tangage.,
+REQ-F03,T05,MIL,PASS sur TP11,Scénario testé,"Un seul scénario de désengagement, à 80 s.",Test non rejoué
+REQ-F04,T03,MIL,PASS sur TP11,Indirecte,"On observe le passage en mode dégradé, pas directement la validité de la mesure.",CR001-03 : passage en mode dégradé à 50 s
+REQ-F05,T03,MIL,PASS sur TP11,Scénario testé,Une seule panne simulée.,CR001-03 : passage en mode dégradé toujours à 50 s
+REQ-F06,T04,MIL,PASS sur TP11,Partielle,"On vérifie la sortie du mode dégradé, pas le maintien du mode qui suit.","CR001-03 : sortie à 112 s, mêmes modes ensuite"
+REQ-NF01,T01,MIL,PASS sur TP11,Partielle,"L’erreur est mesurée à 200 s, pas sur toute la phase de maintien.","CR001-01 : 0,04 m à 200 s dans les deux cas"
+REQ-NF02,T02,MIL,PASS sur TP11,Scénario testé,Seuls les angles enregistrés pendant la simulation sont vérifiés.,CR001-02 : maximum affiché de 15° avant et 10° après modification
+REQ-NF03,I01,Inspection,"Ts = 0,02 s dans le PID",Partielle,Seul le pas du PID a été contrôlé. Pas de mesure en temps réel.,
